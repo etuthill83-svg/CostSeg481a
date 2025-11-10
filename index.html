@@ -1,0 +1,86 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>§481(a) Catch-Up Calculator — Cost Segregation</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header-card">
+        <h1>§481(a) Catch-Up Calculator</h1>
+        <p class="subtitle">Estimate the §481(a) adjustment from a change in depreciation treatment (simplified).</p>
+      </header>
+
+      <form id="calcForm" class="form-card" aria-label="Catch up calculator form">
+        <div class="grid">
+          <label>
+            Property type
+            <select id="propertyType" required>
+              <option value="residential">Residential rental (27.5 yrs)</option>
+              <option value="nonresidential">Non-residential (39 yrs)</option>
+              <option value="landimprovement">Land improvements (15 yrs)</option>
+              <option value="personal">Personal property (5 yrs)</option>
+            </select>
+          </label>
+
+          <label>
+            Placed-in-service date
+            <input id="pisDate" type="date" required />
+          </label>
+
+          <label>
+            Cost basis
+            <input id="costBasis" type="number" min="0" step="0.01" placeholder="Total acquisition cost" required />
+          </label>
+
+          <label>
+            Land value
+            <input id="landValue" type="number" min="0" step="0.01" placeholder="Portion attributable to land" required />
+          </label>
+
+          <fieldset class="inline-fieldset">
+            <legend>Bonus depreciation?</legend>
+            <label><input id="bonusYes" name="bonus" type="radio" value="yes" /> Yes</label>
+            <label><input id="bonusNo" name="bonus" type="radio" value="no" checked /> No</label>
+          </fieldset>
+
+          <label>
+            Current tax year
+            <input id="currentYear" type="number" min="1900" max="2100" value="" placeholder="e.g. 2025" required />
+          </label>
+
+          <label>
+            Prior depreciation taken (optional)
+            <input id="priorDep" type="number" min="0" step="0.01" placeholder="Amount previously claimed" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Calculate</button>
+          <button type="button" id="resetBtn" class="btn">Reset</button>
+        </div>
+
+        <p class="note">
+          Note: This calculator uses simplified assumptions (e.g., straight-line depreciation and an illustrative 100% bonus deduction if selected).
+          It is for educational/illustrative purposes only. Consult a tax professional for real §481(a) calculations.
+        </p>
+      </form>
+
+      <section id="results" class="results-card" aria-live="polite" hidden>
+        <h2>Summary</h2>
+        <div id="summaryTableContainer"></div>
+        <div id="explanation"></div>
+      </section>
+
+      <footer class="footer-card">
+        <small>Created for demo — supply realistic prior depreciation values for practical results.</small>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+```
